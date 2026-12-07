@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khelmahakumbh Registration</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#070b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#e8ecff;--mut:#8f9bc7;--a:#00e5ff;--b:#7c4dff;--ok:#00e676;--bad:#ff5252}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,rgba(124,77,255,.35),transparent),radial-gradient(500px 400px at 85% 90%,rgba(0,229,255,.28),transparent);animation:drift 12s ease-in-out infinite alternate}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.25;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
+@keyframes drift{to{filter:hue-rotate(40deg);transform:scale(1.08)}}
+header{text-align:center;padding:22px 12px 6px}
+h1{font-size:clamp(22px,5vw,36px);letter-spacing:1px;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+header p{color:var(--mut);font-size:13px;margin-top:4px}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;backdrop-filter:blur(14px);background:rgba(7,11,26,.7);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.btn{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 6px 22px rgba(0,229,255,.25)}
+.btn:active{transform:scale(.96)}
+.btn.on,.btn.pri{background:linear-gradient(135deg,var(--b),var(--a));border-color:transparent;color:#fff}
+.btn.del{border-color:rgba(255,82,82,.5);color:#ff8a8a}.btn.ok{border-color:rgba(0,230,118,.5);color:var(--ok)}
+.btn small{opacity:.8;margin-left:4px}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .55s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+main{max-width:980px;margin:0 auto;padding:14px 12px 60px}
+.page{display:none;animation:in .35s ease}.page.show{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(12px)}
+.grp{margin-bottom:16px}
+label.t{display:block;font-size:13px;color:var(--mut);margin-bottom:7px}
+label.t b{color:var(--bad)}
+input[type=text],input[type=tel]{width:100%;padding:13px 14px;font-size:16px;color:var(--txt);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;outline:none;transition:.2s}
+input[type=text]:focus,input[type=tel]:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(0,229,255,.18)}
+input:disabled{opacity:.35}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{display:none}
+.opts span{display:inline-block;padding:10px 15px;border:1px solid var(--line);border-radius:30px;font-size:14px;cursor:pointer;transition:.2s;background:rgba(0,0,0,.25);user-select:none}
+.opts span:hover{border-color:var(--a)}
+.opts input:checked+span{background:linear-gradient(135deg,var(--b),var(--a));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(124,77,255,.5);transform:scale(1.05)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input{flex:1;min-width:150px}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--a);font-size:12px;text-transform:uppercase;letter-spacing:.8px;background:rgba(0,0,0,.25)}
+tr{animation:in .3s ease}tbody tr:hover{background:rgba(255,255,255,.05)}
+td .btn{padding:6px 11px;font-size:12px;margin-right:4px}
+.empty{text-align:center;color:var(--mut);padding:30px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#111a3a;border:1px solid var(--a);padding:12px 20px;border-radius:12px;transition:.35s;z-index:99;font-size:14px}
+#toast.s{transform:translate(-50%,0)}
+.cnt{color:var(--mut);font-size:13px}
+.cfg{background:rgba(255,82,82,.12);border:1px solid var(--bad);border-radius:12px;padding:12px;margin:10px 12px;font-size:13px;display:none;text-align:center}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header><h1>♞ KHELMAHAKUMBH ♞</h1><p>Chess Registration &amp; Management</p></header>
+<div class="cfg" id="cfg">Firebase config missing. Open index.html and paste your Firebase config in <b>firebaseConfig</b>.</div>
+<nav id="nav"></nav>
+<main>
+ <section class="page show" id="p-add">
+  <div class="card">
+   <h2 id="ftitle" style="margin-bottom:14px">New Entry</h2>
+   <form id="f" autocomplete="off">
+    <div class="grp"><label class="t">Q4. Category <b>* required</b></label><div class="opts" id="o-cat"></div></div>
+    <div class="grp"><label class="t">Q1. FIDE ID (optional)</label><input type="text" id="fide" inputmode="numeric" placeholder="e.g. 5012345"><div class="note">If FIDE ID is filled, names can be skipped.</div></div>
+    <div class="row">
+     <div class="grp"><label class="t">Q2. Last Name</label><input type="text" id="last" autocapitalize="words"></div>
+     <div class="grp"><label class="t">Q3. First Name</label><input type="text" id="first" autocapitalize="words"></div>
+    </div>
+    <div class="grp"><label class="t">Q5. Taluka</label><div class="opts" id="o-tal"></div></div>
+    <div class="grp"><label class="t">Q6. Rank</label><div class="opts" id="o-rank"></div></div>
+    <div class="row">
+     <div class="grp"><label class="t">Q7. KMK ID</label><input type="text" id="kmk"></div>
+     <div class="grp"><label class="t">Q8. Contact No</label><input type="tel" id="phone" inputmode="tel" maxlength="15"></div>
+    </div>
+    <div class="acts">
+     <button type="submit" class="btn pri" id="save">Add Entry</button>
+     <button type="button" class="btn" id="reset">Clear</button>
+     <button type="button" class="btn" id="cancel" style="display:none">Cancel Edit</button>
+    </div>
+   </form>
+  </div>
+ </section>
+ <div id="pages"></div>
+</main>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, setDoc, doc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ====== FIREBASE CONFIG (project: chessx-4e0ec) ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBApKwOIjF4pk0PJZBJo7GM8a7a8ECRIxU",
+  authDomain: "chessx-4e0ec.firebaseapp.com",
+  projectId: "chessx-4e0ec",
+  storageBucket: "chessx-4e0ec.firebasestorage.app",
+  messagingSenderId: "888357289080",
+  appId: "1:888357289080:web:5ecdf9890bf09408eac18d",
+  measurementId: "G-XBRF1H45K8"
+};
+/* ============================================ */
+
+const CATS=[["U11","U11"],["U14","U14"],["U17","U17"],["Open","Open"],["A40","Above 40"],["A60","Above 60"]];
+const TAL=["Anjar","Bhuj","Mandvi","Mundra","Rapar","Lakhpat","Nakhtrana","Bhachau","Abdasa"];
+const $=s=>document.querySelector(s);
+let data=[],editId=null,cur="add";
+
+
+const db=getFirestore(initializeApp(firebaseConfig));
+const col=collection(db,"entries");
+
+const radios=(el,name,list)=>{$(el).innerHTML=list.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join("")};
+radios("#o-cat","cat",CATS);
+radios("#o-tal","tal",TAL.map(t=>[t,t]));
+radios("#o-rank","rank",[1,2,3,4,5].map(n=>[n,n]));
+
+/* nav + pages */
+$("#nav").innerHTML=`<button class="btn on" data-p="add">＋ Add</button>`+CATS.map(([v,l])=>`<button class="btn" data-p="${v}">${l}<small id="c-${v}">0</small></button>`).join("")+`<button class="btn" data-p="all">All<small id="c-all">0</small></button>`;
+const pageHTML=(id,title)=>`<section class="page" id="p-${id}"><div class="card">
+ <div class="bar"><h2>${title}</h2><span class="cnt" id="n-${id}"></span></div>
+ <div class="bar"><input type="text" placeholder="Search name, FIDE, KMK, contact…" data-s="${id}">
+ <button class="btn pri" data-go="add">＋ Add</button>
+ <button class="btn ok" data-x="${id}">⬇ Excel</button>
+ ${id==="all"?`<button class="btn ok" data-x="split">⬇ Excel (Category-wise sheets)</button>`:""}</div>
+ <div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>FIDE</th>${id==="all"?"<th>Cat</th>":""}<th>Taluka</th><th>Rank</th><th>KMK ID</th><th>Contact</th><th>Actions</th></tr></thead><tbody id="t-${id}"></tbody></table></div>
+ <div class="acts" style="margin-top:12px">${CATS.map(([v,l])=>v===id?"":`<button class="btn" data-go="${v}">${l}</button>`).join("")}<button class="btn" data-go="${id==="all"?"add":"all"}">${id==="all"?"Add":"All"}</button></div>
+</div></section>`;
+$("#pages").innerHTML=CATS.map(([v,l])=>pageHTML(v,l+" Entries")).join("")+pageHTML("all","All Entries");
+
+function go(p){cur=p;document.querySelectorAll(".page").forEach(x=>x.classList.toggle("show",x.id==="p-"+p));
+ document.querySelectorAll("nav .btn").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+ if(p!=="add"&&editId)stopEdit();window.scrollTo({top:0,behavior:"smooth"});}
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),2200)};
+
+/* ripple + click delegation */
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".btn");if(!b)return;
+ const r=document.createElement("span");r.className="rip";const k=b.getBoundingClientRect(),s=Math.max(k.width,k.height);
+ r.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-k.left-s/2}px;top:${e.clientY-k.top-s/2}px`;b.appendChild(r);setTimeout(()=>r.remove(),600);
+ if(b.dataset.p)go(b.dataset.p);
+ if(b.dataset.go)go(b.dataset.go);
+ if(b.dataset.x)exportX(b.dataset.x);
+ if(b.dataset.edit)startEdit(b.dataset.edit);
+ if(b.dataset.del)remove(b.dataset.del);
+});
+document.addEventListener("input",e=>{if(e.target.dataset.s!==undefined)render()});
+
+/* form logic */
+const fide=$("#fide");
+fide.addEventListener("input",()=>{const has=fide.value.trim()!=="";["#last","#first"].forEach(s=>{$(s).disabled=has;if(has)$(s).value=""})});
+const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";
+const setVal=(n,v)=>{document.querySelectorAll(`input[name=${n}]`).forEach(i=>i.checked=String(i.value)===String(v))};
+function clearForm(){$("#f").reset();["#last","#first"].forEach(s=>$(s).disabled=false)}
+function stopEdit(){editId=null;clearForm();$("#ftitle").textContent="New Entry";$("#save").textContent="Add Entry";$("#cancel").style.display="none"}
+$("#reset").onclick=clearForm;$("#cancel").onclick=()=>{stopEdit();toast("Edit cancelled")};
+
+$("#f").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const cat=val("cat");if(!cat)return toast("Please select a Category");
+ const f=fide.value.trim();
+ const o={fide:f,last:f?"":$("#last").value.trim(),first:f?"":$("#first").value.trim(),category:cat,taluka:val("tal"),rank:val("rank"),kmk:$("#kmk").value.trim(),phone:$("#phone").value.trim()};
+ try{
+  if(editId){await setDoc(doc(db,"entries",editId),o,{merge:true});toast("Entry updated ✔");const c=o.category;stopEdit();go(c)}
+  else{await addDoc(col,{...o,created:serverTimestamp()});toast("Entry added ✔");clearForm()}
+ }catch(err){toast("Error: "+err.message)}
+});
+
+function startEdit(id){
+ const d=data.find(x=>x.id===id);if(!d)return;editId=id;go("add");editId=id;
+ setVal("cat",d.category);setVal("tal",d.taluka);setVal("rank",d.rank);
+ fide.value=d.fide||"";$("#last").value=d.last||"";$("#first").value=d.first||"";$("#kmk").value=d.kmk||"";$("#phone").value=d.phone||"";
+ const has=!!d.fide;$("#last").disabled=$("#first").disabled=has;
+ $("#ftitle").textContent="Edit Entry";$("#save").textContent="Update Entry";$("#cancel").style.display="";
+}
+async function remove(id){if(!confirm("Delete this entry?"))return;try{await deleteDoc(doc(db,"entries",id));toast("Deleted 🗑")}catch(e){toast("Error: "+e.message)}}
+
+/* render */
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nm=d=>d.fide&&!d.last&&!d.first?"—":esc((d.last+" "+d.first).trim())||"—";
+function render(){
+ const pages=[...CATS.map(c=>c[0]),"all"];
+ pages.forEach(p=>{
+  const q=(document.querySelector(`[data-s="${p}"]`).value||"").toLowerCase();
+  const list=data.filter(d=>(p==="all"||d.category===p)&&JSON.stringify(Object.values(d)).toLowerCase().includes(q));
+  const total=data.filter(d=>p==="all"||d.category===p).length;
+  $("#c-"+p).textContent=total;$("#n-"+p).textContent=`(${list.length} shown)`;
+  $("#t-"+p).innerHTML=list.length?list.map((d,i)=>`<tr><td>${i+1}</td><td>${nm(d)}</td><td>${esc(d.fide)||"—"}</td>${p==="all"?`<td>${esc(d.category)}</td>`:""}<td>${esc(d.taluka)||"—"}</td><td>${esc(d.rank)||"—"}</td><td>${esc(d.kmk)||"—"}</td><td>${esc(d.phone)||"—"}</td><td><button class="btn" data-edit="${d.id}">✎ Edit</button><button class="btn del" data-del="${d.id}">🗑 Delete</button></td></tr>`).join(""):`<tr><td class="empty" colspan="9">No entries yet</td></tr>`;
+ });
+}
+onSnapshot(col,s=>{data=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.created?.seconds||0)-(b.created?.seconds||0));render()},e=>toast("Firebase: "+e.message));
+
+/* excel */
+const rows=l=>l.map((d,i)=>({"Sr":i+1,"FIDE ID":d.fide||"","Last Name":d.last||"","First Name":d.first||"","Category":d.category,"Taluka":d.taluka||"","Rank":d.rank||"","KMK ID":d.kmk||"","Contact No":d.phone||""}));
+function exportX(w){
+ const wb=XLSX.utils.book_new();
+ if(w==="split"){CATS.forEach(([v,l])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows(data.filter(d=>d.category===v))),l))}
+ else{const l=w==="all"?data:data.filter(d=>d.category===w);if(!l.length)return toast("No entries to download");XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows(l)),w)}
+ XLSX.writeFile(wb,`Khelmahakumbh_${w==="split"?"AllCategories":w}.xlsx`);toast("Excel downloaded ⬇");
+}
+</script>
+</body>
+</html>
